@@ -160,7 +160,10 @@ function card(place) {
 
 function render() {
   const voucherFilter = '다몬상품권 사용처';
-  const hasVoucher = p => String(p.note || '').includes(voucherFilter);
+  const hasVoucher = p => {
+    const note = String(p.note || '');
+    return note.includes('다몬상품권 사용처') || note.includes('다몬상품권 사용처 회원업체');
+  };
   const terms = search.value.normalize('NFKC').toLowerCase().trim().split(/\s+/).filter(Boolean);
   const matching = data.places.filter(place => {
     if (active === voucherFilter) {
@@ -180,7 +183,10 @@ if (data.url) {
   document.getElementById('masterLink').href = data.url;
 }
 counts.set('전체', data.places.length);
-counts.set('다몬상품권 사용처', data.places.filter(p => String(p.note || '').includes('다몬상품권 사용처')).length);
+counts.set('다몬상품권 사용처', data.places.filter(p => {
+  const note = String(p.note || '');
+  return note.includes('다몬상품권 사용처') || note.includes('다몬상품권 사용처 회원업체');
+}).length);
 for (const p of data.places) counts.set(p.category, (counts.get(p.category) || 0) + 1);
 for (const cat of ['전체', '다몬상품권 사용처', ...Object.keys(icons)]) {
   if (!counts.has(cat)) continue;
