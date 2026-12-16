@@ -132,10 +132,7 @@ function card(place) {
   title.append(link);
   body.append(title);
 
-  if (place.note) {
-  const cashOnlyPlaces = ['소소한 갈비 다낭점 SOSOHAN GALBI DANANG', '딥버거 Dip burger'];
-  const noteText = cashOnlyPlaces.includes(place.name) ? place.note : place.note.replace(/현금\s*/g, '');
-  if (place.note) body.append(el('p', 'note', place.note)); noteText));
+  if (place.note) body.append(el('p', 'note', place.note));
 }
   if (place.address) body.append(el('p', 'addr', place.address));
 
