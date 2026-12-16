@@ -132,7 +132,7 @@ function card(place) {
   title.append(link);
   body.append(title);
 
-  if (place.note) body.append(el('p', 'note', place.note.replace(/현금\s*/g, '')));
+  if (place.note) body.append(el('p', 'note', place.note));
   if (place.address) body.append(el('p', 'addr', place.address));
 
   const actions = el('div', 'card-actions');
