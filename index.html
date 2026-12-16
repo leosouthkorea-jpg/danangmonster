@@ -133,7 +133,6 @@ function card(place) {
   body.append(title);
 
   if (place.note) body.append(el('p', 'note', place.note));
-}
   if (place.address) body.append(el('p', 'addr', place.address));
 
   const actions = el('div', 'card-actions');
